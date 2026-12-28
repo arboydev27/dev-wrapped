@@ -1,0 +1,1 @@
+{"name":"dev-wrapped-2026","private":true,"type":"module","scripts":{"stills":"node scripts/shots.mjs out/cards 2","render":"node scripts/render.mjs"},"devDependencies":{"playwright-core":"^1.66.1"}}

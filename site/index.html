@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My 2026 in software, as a heat map · Arboy Magomba</title>
+<meta name="description" content="What if Spotify Wrapped existed for software engineers? I made one from my own GitHub, AI agent and YouTube data.">
+<meta name="theme-color" content="#0E0819">
+<link rel="canonical" href="https://wrapped.arboy.studio/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wrapped.arboy.studio/">
+<meta property="og:title" content="My 2026 in software, as a heat map">
+<meta property="og:description" content="What if Spotify Wrapped existed for software engineers? I made one from my own data.">
+<meta property="og:image" content="https://wrapped.arboy.studio/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="2026 drawn in glowing heat map blocks">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>My 2026 in software, as a&nbsp;heat&nbsp;map</h1>
+    <p>What if Spotify Wrapped existed for software engineers? I made one from my own GitHub, AI agent and YouTube data.</p>
+  </header>
+
+  <section class="film" aria-label="The video">
+    <video id="v" src="wrapped-2026.mp4" poster="poster.jpg" width="1080" height="1350" preload="metadata" loop playsinline controls aria-label="Arboy Magomba's 2026 in software, as an animated heat map. The full text is below."></video>
+    <div class="bar" id="bar" hidden>
+      <button id="sound" type="button">Turn sound on</button>
+      <button id="play" type="button">Pause</button>
+      <input id="seek" type="range" min="0" max="68.5" step="0.1" value="0" aria-label="Position in the video">
+    </div>
+  </section>
+
+  <footer>
+    <nav aria-label="Links">
+      <a href="https://systemkit.arboy.studio">SystemKit</a>
+      <a href="https://www.youtube.com/@ArboyInn8K">YouTube</a>
+      <a href="https://github.com/arboydev27">GitHub</a>
+      <a href="https://www.linkedin.com/in/arboy-magomba/">LinkedIn</a>
+      <a href="https://www.arboy.studio">arboy.studio</a>
+    </nav>
+    <details>
+      <summary>Read it as text</summary>
+      <ol>
+        <li>2,247 contributions on GitHub. Busiest day: December 26, with 238.</li>
+        <li>All summer: one contribution. I was interning at Google.</li>
+        <li>Then October did more than double the nine months before it: 964 against 412.</li>
+        <li>Three hackathons in 17 days, two wins: GiPU at HackMidwest and Echoes at SASEHacks. Wink was built in 5 hours.</li>
+        <li>Nearly 1 in 4 commits landed after midnight: 454 of 1,960.</li>
+        <li>October 21, on my YouTube channel: “I used 2 billion AI tokens in 2 weeks.” I thought that was a lot.</li>
+        <li>Then came November. On November 29, 2.1 billion tokens in one day. At 1:09 AM I typed one prompt, “continue with the work,” and it led to 197 subagents and 14,803 tool calls. The full run is 20.7 billion tokens since September 24, and 97% of them are cached context being re-read.</li>
+        <li>For every prompt I typed in Claude Code, agents made 121 tool calls.</li>
+        <li>My top artist was a model: Claude Opus 5.5, with 15.7 billion tokens, 76% of everything.</li>
+        <li>On repeat, by commits: Asterglass (551), SystemKit (287), Echoes (199), Agentarium (127), DesignKit (99), GiPU (89).</li>
+        <li>I put 3.8 hours on YouTube. People watched 952. That is 25,610 views, 442 subscribers and 18 uploads.</li>
+        <li>My 2026 developer personality: The Night Conductor. I send one prompt after midnight, and 197 subagents start playing.</li>
+        <li>What’s next: Asterglass will soon be open-sourced, SystemKit is live now, and Echoes is soon on the App Store.</li>
+      </ol>
+      <p>The soundtrack is instrumental. GitHub, token and agent numbers run to December 27, 2026, and YouTube numbers to December 15.</p>
+    </details>
+  </footer>
+</main>
+<script src="page.js"></script>
+</body>
+</html>

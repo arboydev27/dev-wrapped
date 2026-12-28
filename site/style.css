@@ -1,0 +1,30 @@
+@font-face { font-family: Anybody; src: url(anybody.woff2) format('woff2'); font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; }
+:root { --ground: #0E0819; --ink: #FFF2CC; color-scheme: dark; }
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--ground); -webkit-text-size-adjust: 100%; }
+body { min-height: 100dvh; color: var(--ink); font: 560 1.0625rem/1.45 Anybody, system-ui, sans-serif; }
+main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; padding: max(1.25rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right)) max(2rem, env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left)); max-width: 36rem; margin: 0 auto; }
+h1 { font-size: clamp(1.6rem, .95rem + 3vw, 3.75rem); font-weight: 820; font-stretch: 118%; line-height: 1; letter-spacing: -.03em; text-wrap: balance; }
+header p { margin-top: .5rem; line-height: 1.35; text-wrap: pretty; }
+video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: 1.25rem; cursor: pointer; background: var(--ground); }
+.bar { display: flex; align-items: center; gap: .5rem; margin-top: .75rem; }
+.bar[hidden] { display: none; }
+button { font: inherit; font-size: 1rem; font-weight: 720; line-height: 1; min-height: 2.75rem; padding: 0 1.1rem; border-radius: .7rem; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; white-space: nowrap; }
+#sound { background: var(--ink); color: var(--ground); min-width: 9.6rem; }
+#play { min-width: 5.4rem; }
+input[type=range] { flex: 1 1 0; width: 0; min-width: 0; margin: 0; height: 2.75rem; accent-color: var(--ink); cursor: pointer; }
+nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+a { color: inherit; font-weight: 680; text-underline-offset: .22em; text-decoration-thickness: .09em; padding: .4rem 0; }
+a:hover { text-decoration-thickness: .18em; }
+details { margin-top: 1rem; }
+summary { cursor: pointer; font-weight: 680; padding: .4rem 0; }
+details ol { padding: .5rem 0 .75rem 1.5rem; display: grid; gap: .5rem; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) { html { transition: background-color .5s; } body, button { transition: color .5s, background-color .5s, border-color .5s; } }
+/* wide screens: words on the left, the whole video on the right */
+@media (min-width: 56rem) {
+  main { max-width: 80rem; min-height: 100dvh; grid-template: 'head film' auto 'foot film' 1fr / minmax(0, 1fr) auto; gap: 2rem 4.5rem; padding: 2.5rem; align-content: center; }
+  header { grid-area: head; padding-top: 1rem; } header p { font-size: 1.25rem; line-height: 1.45; margin-top: 1.25rem; max-width: 34ch; }
+  .film { grid-area: film; width: min(calc((100dvh - 9rem) * .8), 46vw); min-width: 22rem; position: sticky; top: 2.5rem; align-self: start; }
+  footer { grid-area: foot; }
+}

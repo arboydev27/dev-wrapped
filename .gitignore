@@ -1,0 +1,10 @@
+node_modules
+.DS_Store
+out/
+.vercel
+.claude/
+
+# private: raw analytics export, reference images, repo list
+*.xlsx
+design-inspo/
+scripts/projects.local.json
