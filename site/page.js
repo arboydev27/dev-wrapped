@@ -16,10 +16,10 @@ const CARDS = [
   [57.5, '#3A14D8', '#FFF2CC'],
   [62.5, '#FFB21C', '#1D0A2B'],
 ];
-const $ = id => document.getElementById(id), v = $('v'), sound = $('sound'), play = $('play'), seek = $('seek');
+const $ = id => document.getElementById(id), v = $('v'), sound = $('sound'), play = $('play'), hear = $('hear'), seek = $('seek');
 const theme = document.querySelector('meta[name=theme-color]'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-v.controls = false; $('bar').hidden = false;                // without JavaScript the browser's own controls stay
+v.controls = false; $('bar').hidden = hear.hidden = false;                // without JavaScript the browser's own controls stay
 v.muted = true;
 if (!calm) v.play().catch(() => {});                        // some phones block this in low power mode: Play still works
 
@@ -33,9 +33,12 @@ function follow() {
 const label = () => { play.textContent = v.paused ? 'Play' : 'Pause'; sound.textContent = v.muted ? 'Turn sound on' : 'Turn sound off'; };
 const toggle = () => v.paused ? v.play().catch(() => {}) : v.pause();
 
-let heard = false;
-sound.onclick = () => { v.muted = !v.muted; if (!v.muted) { if (!heard) v.currentTime = 0; heard = true; v.play().catch(() => {}); } };   // the first time, start over with the music
-play.onclick = v.onclick = toggle;
+// until the sound has been on once, a big button sits on the video and a tap anywhere on it works too
+function listen() { const moveFocus = document.activeElement === hear; hear.hidden = true; sound.hidden = false; if (moveFocus) sound.focus({ preventScroll: true }); v.muted = false; v.currentTime = 0; v.play().catch(() => {}); }
+hear.onclick = listen;
+v.onclick = () => hear.hidden ? toggle() : listen();
+sound.onclick = () => { v.muted = !v.muted; if (!v.muted) v.play().catch(() => {}); };
+play.onclick = toggle;
 seek.oninput = () => { v.currentTime = +seek.value; };
 v.onplay = () => { label(); requestAnimationFrame(follow); };
 v.onpause = v.onvolumechange = label;

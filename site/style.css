@@ -7,6 +7,12 @@ main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; padding:
 h1 { font-size: clamp(1.6rem, .95rem + 3vw, 3.75rem); font-weight: 820; font-stretch: 118%; line-height: 1; letter-spacing: -.03em; text-wrap: balance; }
 header p { margin-top: .5rem; line-height: 1.35; text-wrap: pretty; }
 video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: 1.25rem; cursor: pointer; background: var(--ground); }
+.film { position: relative; margin-top: 1.4rem; }
+/* sits across the video's top edge: always on screen, and clear of the cards' text */
+#hear { position: absolute; left: 50%; top: 0; z-index: 1; translate: -50% -60%; display: flex; align-items: center; gap: .6rem; min-height: 3rem; padding: 0 1.4rem 0 1.1rem; border-radius: .9rem; background: var(--ink); color: var(--ground); font-size: 1.1rem; font-weight: 780; box-shadow: 0 0 0 .25rem var(--ground); }
+#hear svg { width: 1.5rem; height: 1.5rem; }
+button[hidden], #hear[hidden] { display: none; }
+#hear:hover svg { scale: 1.12; }
 .bar { display: flex; align-items: center; gap: .5rem; margin-top: .75rem; }
 .bar[hidden] { display: none; }
 button { font: inherit; font-size: 1rem; font-weight: 720; line-height: 1; min-height: 2.75rem; padding: 0 1.1rem; border-radius: .7rem; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; white-space: nowrap; }
@@ -20,11 +26,12 @@ details { margin-top: 1rem; }
 summary { cursor: pointer; font-weight: 680; padding: .4rem 0; }
 details ol { padding: .5rem 0 .75rem 1.5rem; display: grid; gap: .5rem; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-@media (prefers-reduced-motion: no-preference) { html { transition: background-color .5s; } body, button { transition: color .5s, background-color .5s, border-color .5s; } }
+@media (prefers-reduced-motion: no-preference) { html { transition: background-color .5s; } body, button { transition: color .5s, background-color .5s, border-color .5s, box-shadow .5s; } #hear { animation: nudge .9s 2s 3 ease-in-out; } }
+@keyframes nudge { 40% { scale: 1.08; } }
 /* wide screens: words on the left, the whole video on the right */
 @media (min-width: 56rem) {
   main { max-width: 80rem; min-height: 100dvh; grid-template: 'head film' auto 'foot film' 1fr / minmax(0, 1fr) auto; gap: 2rem 4.5rem; padding: 2.5rem; align-content: center; }
   header { grid-area: head; padding-top: 1rem; } header p { font-size: 1.25rem; line-height: 1.45; margin-top: 1.25rem; max-width: 34ch; }
-  .film { grid-area: film; width: min(calc((100dvh - 9rem) * .8), 46vw); min-width: 22rem; position: sticky; top: 2.5rem; align-self: start; }
+  .film { grid-area: film; margin-top: 0; width: min(calc((100dvh - 9rem) * .8), 46vw); min-width: 22rem; position: sticky; top: 2.5rem; align-self: start; }
   footer { grid-area: foot; }
 }

@@ -31,8 +31,9 @@
 
   <section class="film" aria-label="The video">
     <video id="v" src="wrapped-2026.mp4" poster="poster.jpg" width="1080" height="1350" preload="metadata" loop playsinline controls aria-label="Arboy Magomba's 2026 in software, as an animated heat map. The full text is below."></video>
+    <button id="hear" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4.5v-15L7 9H3Z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Tap for sound</button>
     <div class="bar" id="bar" hidden>
-      <button id="sound" type="button">Turn sound on</button>
+      <button id="sound" type="button" hidden>Turn sound on</button>
       <button id="play" type="button">Pause</button>
       <input id="seek" type="range" min="0" max="68.5" step="0.1" value="0" aria-label="Position in the video">
     </div>
@@ -68,5 +69,8 @@
   </footer>
 </main>
 <script src="page.js"></script>
+<!-- Vercel Web Analytics: page views only, no cookies -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
